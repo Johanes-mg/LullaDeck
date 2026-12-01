@@ -1,21 +1,5 @@
-# Build et artefacts Rust
-/target/
-**/*.rs.bk
-*.pdb
-
-# Installeur et releases locales
-/Installeur/
-*.exe
-*.msi
-
-# Fichiers generes et temporaires
-code_source.txt
-*.log
-*.tmp
-.DS_Store
-Thumbs.db
-
-# IDE et editeurs
-.vscode/
-.idea/
-*.swp
+*
+!.gitignore
+!README.md
+!images/
+!images/logo.png

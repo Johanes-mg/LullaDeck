@@ -81,7 +81,7 @@ pub fn obtenir_empreinte_machine() -> String {
     if let Ok(out) = Command::new("reg")
         .args([
             "query",
-            "HKLM\\SOFTWARE\\Microsoft\\Cryptography",
+            r"HKLM\SOFTWARE\Microsoft\Cryptography",
             "/v",
             "MachineGuid",
         ])
@@ -180,9 +180,9 @@ pub fn exporter_configuration_bureau(session: &DonneesSession) -> String {
     };
     match serde_json::to_string_pretty(&copie_propre) {
         Ok(json) => match std::fs::write(&cible, json) {
-            Ok(_) => format!("Configuration exportee vers : {}", cible.display()),
+            Ok(_) => format!("Configuration exportÃ©e vers : {}", cible.display()),
             Err(e) => format!("Erreur export configuration : {}", e),
         },
-        Err(e) => format!("Erreur serialisation : {}", e),
+        Err(e) => format!("Erreur sÃ©rialisation : {}", e),
     }
 }

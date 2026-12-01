@@ -1,7 +1,7 @@
 use crate::admin::detecter_theme_sombre_windows;
 use egui::{
-    Color32, ColorImage, Context, FontData, FontDefinitions, FontFamily, FontId, TextStyle,
-    TextureHandle, TextureOptions,
+    Color32, ColorImage, Context, FontData, FontDefinitions, FontFamily, FontId, Rounding,
+    Stroke, TextStyle, TextureHandle, TextureOptions, Visuals,
 };
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -82,10 +82,9 @@ pub struct GestionnaireTextures {
 
 impl GestionnaireTextures {
     pub fn nouveau() -> Self {
-        let dossier_images = trouver_dossier_images();
         Self {
             textures: HashMap::new(),
-            dossier_images,
+            dossier_images: trouver_dossier_images(),
         }
     }
 
@@ -94,7 +93,7 @@ impl GestionnaireTextures {
             let chemin = self.dossier_images.join(nom_fichier);
             if let Ok(octets) = std::fs::read(&chemin) {
                 if let Ok(img) = image::load_from_memory(&octets) {
-                    let rgba = img.to_rgba8();
+                    let rgba = img.into_rgba8();
                     let taille = [rgba.width() as usize, rgba.height() as usize];
                     let color_img = ColorImage::from_rgba_unmultiplied(taille, rgba.as_raw());
                     let hash = fnv1a_hash(&octets);
@@ -121,10 +120,10 @@ pub fn charger_icone_fenetre() -> Option<egui::IconData> {
         dossier.join("logo.png")
     };
     let octets = std::fs::read(chemin).ok()?;
-    let img = image::load_from_memory(&octets).ok()?.to_rgba8();
-    let (width, height) = img.dimensions();
+    let rgba = image::load_from_memory(&octets).ok()?.into_rgba8();
+    let (width, height) = rgba.dimensions();
     Some(egui::IconData {
-        rgba: img.into_raw(),
+        rgba: rgba.into_raw(),
         width,
         height,
     })
@@ -155,17 +154,17 @@ pub fn installer_polices_pro(ctx: &Context, style_police: StylePolice) {
     let mut fonts = FontDefinitions::default();
 
     let candidats_sans = [
-        "C:\\Windows\\Fonts\\segoeui.ttf",
-        "C:\\Windows\\Fonts\\calibri.ttf",
-        "C:\\Windows\\Fonts\\arial.ttf",
+        r"C:\Windows\Fonts\segoeui.ttf",
+        r"C:\Windows\Fonts\calibri.ttf",
+        r"C:\Windows\Fonts\arial.ttf",
     ];
     let candidats_mono = [
-        "C:\\Windows\\Fonts\\cascadiamono.ttf",
-        "C:\\Windows\\Fonts\\consola.ttf",
+        r"C:\Windows\Fonts\cascadiamono.ttf",
+        r"C:\Windows\Fonts\consola.ttf",
     ];
     let candidats_serif = [
-        "C:\\Windows\\Fonts\\georgia.ttf",
-        "C:\\Windows\\Fonts\\times.ttf",
+        r"C:\Windows\Fonts\georgia.ttf",
+        r"C:\Windows\Fonts\times.ttf",
     ];
 
     let chemin_choisi = match style_police {
@@ -229,32 +228,58 @@ pub fn appliquer_style_complet(
     ]
     .into();
 
+    let cr_ctrl = Rounding::same(6.0);
+    let cr_win = Rounding::same(8.0);
+
     if compact {
-        style.spacing.item_spacing = egui::vec2(7.0, 6.0);
-        style.spacing.button_padding = egui::vec2(9.0, 5.0);
+        style.spacing.item_spacing = egui::vec2(6.0, 5.0);
+        style.spacing.button_padding = egui::vec2(8.0, 4.0);
     } else {
-        style.spacing.item_spacing = egui::vec2(10.0, 10.0);
-        style.spacing.button_padding = egui::vec2(12.0, 8.0);
+        style.spacing.item_spacing = egui::vec2(8.0, 8.0);
+        style.spacing.button_padding = egui::vec2(11.0, 6.0);
     }
 
-    style.visuals = if mode_sombre {
-        let mut v = egui::Visuals::dark();
-        v.panel_fill = Color32::from_rgb(16, 18, 34);
-        v.window_fill = Color32::from_rgb(23, 26, 48);
-        v.widgets.noninteractive.bg_fill = Color32::from_rgb(28, 32, 58);
-        v.widgets.inactive.bg_fill = Color32::from_rgb(36, 42, 74);
-        v.widgets.hovered.bg_fill = Color32::from_rgb(50, 58, 98);
-        v.selection.bg_fill = accent;
-        v
+    let v: Visuals = if mode_sombre {
+        let mut d = Visuals::dark();
+        d.panel_fill = Color32::from_rgb(17, 20, 36);
+        d.window_fill = Color32::from_rgb(22, 26, 46);
+        d.extreme_bg_color = Color32::from_rgb(12, 14, 26);
+        d.faint_bg_color = Color32::from_rgb(26, 30, 52);
+        d.widgets.noninteractive.bg_fill = Color32::from_rgb(24, 28, 48);
+        d.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(44, 52, 84));
+        d.widgets.noninteractive.rounding = cr_ctrl;
+        d.widgets.inactive.bg_fill = Color32::from_rgb(31, 36, 62);
+        d.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(56, 65, 102));
+        d.widgets.inactive.rounding = cr_ctrl;
+        d.widgets.hovered.bg_fill = Color32::from_rgb(42, 49, 82);
+        d.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, accent);
+        d.widgets.hovered.rounding = cr_ctrl;
+        d.widgets.active.bg_fill = accent;
+        d.widgets.active.rounding = cr_ctrl;
+        d.selection.bg_fill = accent.linear_multiply(0.85);
+        d.window_rounding = cr_win;
+        d
     } else {
-        let mut v = egui::Visuals::light();
-        v.panel_fill = Color32::from_rgb(242, 245, 252);
-        v.window_fill = Color32::from_rgb(255, 255, 255);
-        v.widgets.noninteractive.bg_fill = Color32::from_rgb(255, 255, 255);
-        v.widgets.inactive.bg_fill = Color32::from_rgb(228, 234, 246);
-        v.widgets.hovered.bg_fill = Color32::from_rgb(208, 218, 238);
-        v.selection.bg_fill = accent;
-        v
+        let mut l = Visuals::light();
+        l.panel_fill = Color32::from_rgb(244, 246, 250);
+        l.window_fill = Color32::from_rgb(255, 255, 255);
+        l.extreme_bg_color = Color32::from_rgb(236, 240, 247);
+        l.faint_bg_color = Color32::from_rgb(248, 250, 253);
+        l.widgets.noninteractive.bg_fill = Color32::from_rgb(255, 255, 255);
+        l.widgets.noninteractive.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(208, 215, 228));
+        l.widgets.noninteractive.rounding = cr_ctrl;
+        l.widgets.inactive.bg_fill = Color32::from_rgb(235, 239, 247);
+        l.widgets.inactive.bg_stroke = Stroke::new(1.0_f32, Color32::from_rgb(194, 203, 219));
+        l.widgets.inactive.rounding = cr_ctrl;
+        l.widgets.hovered.bg_fill = Color32::from_rgb(222, 230, 244);
+        l.widgets.hovered.bg_stroke = Stroke::new(1.0_f32, accent);
+        l.widgets.hovered.rounding = cr_ctrl;
+        l.widgets.active.bg_fill = accent;
+        l.widgets.active.rounding = cr_ctrl;
+        l.selection.bg_fill = accent.linear_multiply(0.85);
+        l.window_rounding = cr_win;
+        l
     };
+    style.visuals = v;
     ctx.set_style(style);
 }
