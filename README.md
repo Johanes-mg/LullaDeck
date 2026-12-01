@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="images/logo_512.png" alt="LullaDeck" width="120" />
+<img src="images/logo.png" alt="LullaDeck" width="120" />
 
 # LullaDeck
 
