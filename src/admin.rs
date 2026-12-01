@@ -15,7 +15,7 @@ const CREATE_NO_WINDOW: u32 = 0x08000000;
 
 pub fn est_administrateur() -> bool {
     unsafe {
-        let mut token: HANDLE = ptr::null_mut();
+        let mut token: HANDLE = std::ptr::null_mut();
         if OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) == 0 {
             return false;
         }
@@ -42,7 +42,7 @@ pub fn relancer_en_administrateur() -> bool {
     let file: Vec<u16> = exe.as_os_str().encode_wide().chain(Some(0)).collect();
     let res = unsafe {
         ShellExecuteW(
-            ptr::null_mut(),
+            std::ptr::null_mut(),
             verb.as_ptr(),
             file.as_ptr(),
             ptr::null(),
@@ -58,7 +58,7 @@ pub fn ouvrir_lien_externe(url: &str) {
     let target: Vec<u16> = OsStr::new(url).encode_wide().chain(Some(0)).collect();
     unsafe {
         ShellExecuteW(
-            ptr::null_mut(),
+            std::ptr::null_mut(),
             verb.as_ptr(),
             target.as_ptr(),
             ptr::null(),
@@ -72,7 +72,7 @@ pub fn detecter_theme_sombre_windows() -> bool {
     let out = Command::new("reg")
         .args([
             "query",
-            r"HKCU\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize",
+            "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
             "/v",
             "AppsUseLightTheme",
         ])
@@ -93,13 +93,13 @@ pub fn detecter_theme_sombre_windows() -> bool {
 pub fn configurer_lancement_windows(activer: bool) -> String {
     let exe = match std::env::current_exe() {
         Ok(p) => p.to_string_lossy().to_string(),
-        Err(_) => return "Chemin exÃ©cutable introuvable.".to_string(),
+        Err(_) => return "Chemin executable introuvable.".to_string(),
     };
     let res = if activer {
         Command::new("reg")
             .args([
                 "add",
-                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
                 "/v",
                 "LullaDeck",
                 "/t",
@@ -114,7 +114,7 @@ pub fn configurer_lancement_windows(activer: bool) -> String {
         Command::new("reg")
             .args([
                 "delete",
-                r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run",
+                "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
                 "/v",
                 "LullaDeck",
                 "/f",
@@ -125,11 +125,11 @@ pub fn configurer_lancement_windows(activer: bool) -> String {
     match res {
         Ok(_) => {
             if activer {
-                "LullaDeck s'ouvrira automatiquement au dÃ©marrage de Windows.".to_string()
+                "LullaDeck s'ouvrira automatiquement au demarrage de Windows.".to_string()
             } else {
-                "Lancement automatique au dÃ©marrage de Windows dÃ©sactivÃ©.".to_string()
+                "Lancement automatique au demarrage de Windows desactive.".to_string()
             }
         }
-        Err(e) => format!("Erreur registre dÃ©marrage : {}", e),
+        Err(e) => format!("Erreur registre demarrage : {}", e),
     }
 }

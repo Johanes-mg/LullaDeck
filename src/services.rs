@@ -104,18 +104,18 @@ pub fn lister_programmes_demarrage() -> Vec<ProgrammeDemarrage> {
 
 pub fn basculer_programme_demarrage(nom: &str, emplacement: &str, activer: bool) -> String {
     let reg_path = if emplacement.contains("HKLM") {
-        r"HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+        "HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
     } else {
-        r"HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Run"
+        "HKCU:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run"
     };
     let script = if activer {
         format!(
-            "$val = (Get-ItemProperty -Path '{0}_Disabled' -Name '{1}' -ErrorAction SilentlyContinue).'{1}'; if ($val) {{ Set-ItemProperty -Path '{0}' -Name '{1}' -Value $val; Remove-ItemProperty -Path '{0}_Disabled' -Name '{1}' -ErrorAction SilentlyContinue; Write-Output 'Programme {1} rÃ©activÃ© au dÃ©marrage.' }} else {{ Write-Output 'EntrÃ©e dÃ©jÃ  active ou gÃ©rÃ©e par le dossier DÃ©marrage.' }}",
+            "$val = (Get-ItemProperty -Path '{0}_Disabled' -Name '{1}' -ErrorAction SilentlyContinue).'{1}'; if ($val) {{ Set-ItemProperty -Path '{0}' -Name '{1}' -Value $val; Remove-ItemProperty -Path '{0}_Disabled' -Name '{1}' -ErrorAction SilentlyContinue; Write-Output 'Programme {1} reactive au demarrage.' }} else {{ Write-Output 'Entree deja active ou geree par dossier Demarrage.' }}",
             reg_path, nom
         )
     } else {
         format!(
-            "$val = (Get-ItemProperty -Path '{0}' -Name '{1}' -ErrorAction SilentlyContinue).'{1}'; if ($val) {{ New-Item -Path '{0}_Disabled' -Force | Out-Null; Set-ItemProperty -Path '{0}_Disabled' -Name '{1}' -Value $val; Remove-ItemProperty -Path '{0}' -Name '{1}' -ErrorAction SilentlyContinue; Write-Output 'Programme {1} dÃ©sactivÃ© au dÃ©marrage.' }} else {{ Write-Output 'EntrÃ©e registre non modifiable directement.' }}",
+            "$val = (Get-ItemProperty -Path '{0}' -Name '{1}' -ErrorAction SilentlyContinue).'{1}'; if ($val) {{ New-Item -Path '{0}_Disabled' -Force | Out-Null; Set-ItemProperty -Path '{0}_Disabled' -Name '{1}' -Value $val; Remove-ItemProperty -Path '{0}' -Name '{1}' -ErrorAction SilentlyContinue; Write-Output 'Programme {1} desactive au demarrage.' }} else {{ Write-Output 'Entree registre non modifiable directement.' }}",
             reg_path, nom
         )
     };
@@ -139,7 +139,7 @@ pub fn changer_etat_service(nom: &str, demarrer: bool) -> String {
         Ok(out) => {
             let msg = String::from_utf8_lossy(&out.stdout).trim().to_string();
             if msg.is_empty() {
-                format!("Service {} : action {} exÃ©cutÃ©e.", nom, verbe)
+                format!("Service {} : action {} executee.", nom, verbe)
             } else {
                 msg
             }
@@ -164,7 +164,7 @@ pub fn changer_mode_demarrage(nom: &str, mode: &str) -> String {
         Ok(out) => {
             let msg = String::from_utf8_lossy(&out.stdout).trim().to_string();
             if msg.is_empty() {
-                format!("Mode de dÃ©marrage de {} modifiÃ© vers {}.", nom, mode)
+                format!("Mode de demarrage de {} modifie vers {}.", nom, mode)
             } else {
                 msg
             }
@@ -196,12 +196,12 @@ pub fn appliquer_profil_services(mode_gaming: bool) -> String {
     }
     if mode_gaming {
         format!(
-            "Profil Mode Gaming activÃ© : {} services secondaires mis en pause pour libÃ©rer CPU et RAM.",
+            "Profil Mode Gaming active : {} services secondaires mis en pause pour liberer CPU et RAM.",
             actions
         )
     } else {
         format!(
-            "Profil Mode Travail activÃ© : {} services bureautiques et indexation restaurÃ©s.",
+            "Profil Mode Travail active : {} services bureautiques et indexation restaures.",
             actions
         )
     }

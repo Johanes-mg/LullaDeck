@@ -43,7 +43,7 @@ pub fn liste_bloatwares() -> Vec<AppBloatware> {
         AppBloatware {
             nom_affiche: "Microsoft Solitaire Collection",
             motif_package: "*MicrosoftSolitaireCollection*",
-            description: "Jeux Solitaire prÃ©installÃ©s",
+            description: "Jeux Solitaire preinstalles",
         },
         AppBloatware {
             nom_affiche: "Astuces Windows (GetStarted)",
@@ -53,7 +53,7 @@ pub fn liste_bloatwares() -> Vec<AppBloatware> {
         AppBloatware {
             nom_affiche: "Courrier et Calendrier",
             motif_package: "*windowscommunicationsapps*",
-            description: "Client Courrier et Calendrier Windows",
+            description: "Client Mail et Calendrier Windows",
         },
         AppBloatware {
             nom_affiche: "Cortana",
@@ -61,29 +61,29 @@ pub fn liste_bloatwares() -> Vec<AppBloatware> {
             description: "Assistant vocal Cortana",
         },
         AppBloatware {
-            nom_affiche: "Bing MÃ©tÃ©o, ActualitÃ©s & Finance",
+            nom_affiche: "Bing Meteo, Actualites & Finance",
             motif_package: "*Bing*",
             description: "Widgets et applications MSN Bing",
         },
         AppBloatware {
-            nom_affiche: "Votre TÃ©lÃ©phone (Phone Link)",
+            nom_affiche: "Votre Telephone (Phone Link)",
             motif_package: "*YourPhone*",
-            description: "Synchronisation tÃ©lÃ©phone en arriÃ¨re-plan",
+            description: "Synchronisation smartphone en arriere-plan",
         },
         AppBloatware {
             nom_affiche: "Hub de commentaires",
             motif_package: "*WindowsFeedbackHub*",
-            description: "Outil de tÃ©lÃ©mÃ©trie et rapports Windows",
+            description: "Outil de telemetrie et rapports Windows",
         },
         AppBloatware {
-            nom_affiche: "RÃ©alitÃ© mixte & Visionneuse 3D",
+            nom_affiche: "Reality Portal & 3D Viewer",
             motif_package: "*3DViewer*",
             description: "Visionneuse 3D et Mixed Reality",
         },
         AppBloatware {
             nom_affiche: "Clipchamp",
             motif_package: "*Clipchamp*",
-            description: "Ã‰diteur vidÃ©o prÃ©installÃ© Windows 11",
+            description: "Editeur video preinstalle Windows 11",
         },
     ]
 }
@@ -95,7 +95,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Vider la corbeille",
-            description: "Supprime dÃ©finitivement tous les fichiers de la corbeille Windows sur tous les disques.",
+            description: "Supprime definitivement tous les fichiers de la corbeille Windows sur tous les disques.",
             categorie: CategorieAction::Nettoyage,
             est_pro: false,
             icone: "cat_nettoyage.png",
@@ -105,8 +105,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "nettoyer_temp",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "Nettoyer Temp, %TEMP% et Prefetch",
-            description: "Purge les fichiers temporaires utilisateur, systÃ¨me et le cache Prefetch en une passe.",
+            titre: "Nettoyer Temp, %temp% et Prefetch",
+            description: "Purge les fichiers temporaires utilisateur, systeme et le cache Prefetch en une passe.",
             categorie: CategorieAction::Nettoyage,
             est_pro: false,
             icone: "action_clean.png",
@@ -117,7 +117,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Vider le cache DNS",
-            description: "ExÃ©cute ipconfig /flushdns pour purger les entrÃ©es DNS obsolÃ¨tes.",
+            description: "Execute ipconfig /flushdns pour purger les entrees DNS obsoletes.",
             categorie: CategorieAction::Nettoyage,
             est_pro: false,
             icone: "action_clean.png",
@@ -128,7 +128,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Nettoyage approfondi Windows Update",
-            description: r"ArrÃªte wuauserv et purge SoftwareDistribution\Download via ligne de commande.",
+            description: "Arrete wuauserv et purge SoftwareDistribution\\Download via ligne de commande.",
             categorie: CategorieAction::Nettoyage,
             est_pro: true,
             icone: "action_pro.png",
@@ -139,7 +139,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Supprimer Windows.old",
-            description: r"Prend possession et supprime le dossier C:\Windows.old issu d'anciennes mises Ã  jour.",
+            description: "Prend possession et supprime le dossier C:\\Windows.old issu d'anciennes mises a jour.",
             categorie: CategorieAction::Nettoyage,
             est_pro: true,
             icone: "action_pro.png",
@@ -150,7 +150,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Caches Navigateurs & Miniatures",
-            description: "VÃ©rifie si Chrome, Edge, Brave, Firefox, LibreWolf ou Opera sont ouverts avant de nettoyer.",
+            description: "Verifie si Chrome, Edge, Brave, Firefox, LibreWolf ou Opera sont ouverts avant de nettoyer.",
             categorie: CategorieAction::Nettoyage,
             est_pro: true,
             icone: "action_pro.png",
@@ -159,9 +159,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "planifier_nettoyage_hebdo",
             id_annulation: Some("annuler_nettoyage_hebdo"),
-            libelle_annulation: "Supprimer tÃ¢che planifiÃ©e",
+            libelle_annulation: "Supprimer tache planifiee",
             titre: "Nettoyage automatique hebdomadaire",
-            description: r"Programme une tÃ¢che planifiÃ©e chaque dimanche pour purger %TEMP% et Windows\Temp.",
+            description: "Programme une tache planifiee chaque dimanche pour purger %TEMP% et Windows\\Temp.",
             categorie: CategorieAction::Nettoyage,
             est_pro: true,
             icone: "action_pro.png",
@@ -171,8 +171,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "dism_check",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "VÃ©rification rapide d'intÃ©gritÃ©",
-            description: "Analyse en lecture seule (DISM /CheckHealth) sans modifier les fichiers systÃ¨me.",
+            titre: "Verification rapide d'integrite",
+            description: "Analyse en lecture seule (DISM /CheckHealth) sans modifier les fichiers systeme.",
             categorie: CategorieAction::Reparation,
             est_pro: false,
             icone: "action_repair.png",
@@ -182,8 +182,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "redemarrer_explorer",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "RedÃ©marrer l'Explorateur Windows",
-            description: "Relance immÃ©diatement explorer.exe pour dÃ©bloquer la barre des tÃ¢ches et le bureau.",
+            titre: "Redemarrer l'Explorateur Windows",
+            description: "Relance immediatement explorer.exe pour debloquer la barre des taches et le bureau.",
             categorie: CategorieAction::Reparation,
             est_pro: false,
             icone: "cat_reparation.png",
@@ -193,8 +193,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "sfc_scannow",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "RÃ©paration complÃ¨te (sfc /scannow)",
-            description: "Analyse et rÃ©pare automatiquement tous les fichiers systÃ¨me Windows protÃ©gÃ©s.",
+            titre: "Reparation complete (sfc /scannow)",
+            description: "Scanne et repare automatiquement tous les fichiers systeme Windows proteges.",
             categorie: CategorieAction::Reparation,
             est_pro: true,
             icone: "action_pro.png",
@@ -204,8 +204,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "dism_restore",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "RÃ©paration image systÃ¨me (DISM)",
-            description: "ExÃ©cute DISM /Online /Cleanup-Image /RestoreHealth pour restaurer l'image Windows.",
+            titre: "Reparation image systeme (DISM)",
+            description: "Execute DISM /Online /Cleanup-Image /RestoreHealth pour restaurer l'image Windows.",
             categorie: CategorieAction::Reparation,
             est_pro: true,
             icone: "action_pro.png",
@@ -215,8 +215,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "reset_reseau_complet",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "RÃ©paration du rÃ©seau complet",
-            description: "RÃ©initialise le catalogue Winsock et la pile TCP/IP (redÃ©marrage conseillÃ© ensuite).",
+            titre: "Reparation du reseau complet",
+            description: "Reinitialise le catalogue Winsock et la pile TCP/IP (redemarrage conseille ensuite).",
             categorie: CategorieAction::Reparation,
             est_pro: true,
             icone: "action_pro.png",
@@ -226,8 +226,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "reparer_store_icones",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "RÃ©paration Windows Store & IcÃ´nes",
-            description: "RÃ©-enregistre Windows Store et reconstruit le cache d'icÃ´nes systÃ¨me.",
+            titre: "Reparation Windows Store & Icones",
+            description: "Re-enregistre Windows Store et reconstruit le cache d'icones systeme.",
             categorie: CategorieAction::Reparation,
             est_pro: true,
             icone: "action_pro.png",
@@ -237,8 +237,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "reparer_wmi_registre",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "VÃ©rification dÃ©pÃ´t WMI & sauvegarde registre",
-            description: "VÃ©rifie la cohÃ©rence WMI et exporte une sauvegarde HKCU.reg sur le Bureau.",
+            titre: "Verification depot WMI & sauvegarde registre",
+            description: "Verifie la coherence WMI et exporte une sauvegarde HKCU.reg sur le Bureau.",
             categorie: CategorieAction::Reparation,
             est_pro: true,
             icone: "action_pro.png",
@@ -249,7 +249,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: Some("theme_windows_clair"),
             libelle_annulation: "Remettre Mode Clair",
             titre: "Activer Mode Sombre Windows",
-            description: "Applique le thÃ¨me sombre sur le systÃ¨me et les applications Windows 10/11.",
+            description: "Applique le theme sombre sur le systeme et les applications Windows 10/11.",
             categorie: CategorieAction::Optimisation,
             est_pro: false,
             icone: "cat_optimisation.png",
@@ -269,9 +269,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "desactiver_telemetrie",
             id_annulation: Some("reactiver_telemetrie"),
-            libelle_annulation: "RÃ©activer la tÃ©lÃ©mÃ©trie",
-            titre: "DÃ©sactiver tÃ©lÃ©mÃ©trie et pistage",
-            description: "Coupe le service DiagTrack et bloque l'envoi de tÃ©lÃ©mÃ©trie via stratÃ©gie registre.",
+            libelle_annulation: "Reactiver la telemetrie",
+            titre: "Desactiver telemetrie et pistage",
+            description: "Coupe le service DiagTrack et bloque l'envoi de telemetrie via strategie registre.",
             categorie: CategorieAction::Optimisation,
             est_pro: true,
             icone: "action_pro.png",
@@ -280,9 +280,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "desactiver_apps_arriere_plan",
             id_annulation: Some("reactiver_apps_arriere_plan"),
-            libelle_annulation: "RÃ©activer apps fond",
-            titre: "Couper apps en arriÃ¨re-plan",
-            description: "DÃ©sactive l'exÃ©cution globale en arriÃ¨re-plan des applications UWP inutiles.",
+            libelle_annulation: "Reactiver apps fond",
+            titre: "Couper apps en arriere-plan",
+            description: "Desactive l'execution globale en arriere-plan des applications UWP inutiles.",
             categorie: CategorieAction::Optimisation,
             est_pro: true,
             icone: "action_pro.png",
@@ -291,9 +291,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "plan_ultime",
             id_annulation: Some("plan_equilibre"),
-            libelle_annulation: "Remettre Mode Ã‰quilibrÃ©",
+            libelle_annulation: "Remettre Mode Equilibre",
             titre: "Mode Performances Optimales",
-            description: "DÃ©bloque et active le plan d'alimentation cachÃ© Performances maximales via powercfg.",
+            description: "Debloque et active le plan d'alimentation cache Ultimate Performance via powercfg.",
             categorie: CategorieAction::Optimisation,
             est_pro: true,
             icone: "action_boost.png",
@@ -304,7 +304,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: Some("clic_droit_win11"),
             libelle_annulation: "Restaurer menu Win11",
             titre: "Clic droit classique rapide (Win11)",
-            description: "Restaure le menu contextuel complet instantanÃ© sans sous-menu Â« Afficher plus d'options Â».",
+            description: "Restaure le menu contextuel complet instantane sans sous-menu 'Afficher plus d'options'.",
             categorie: CategorieAction::Optimisation,
             est_pro: true,
             icone: "action_pro.png",
@@ -313,9 +313,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "retirer_meteo_cortana",
             id_annulation: Some("restaurer_meteo_cortana"),
-            libelle_annulation: "Restaurer MÃ©tÃ©o & Cortana",
-            titre: "Retirer MÃ©tÃ©o barre des tÃ¢ches & Cortana",
-            description: "Masque le widget MÃ©tÃ©o/ActualitÃ©s de la barre des tÃ¢ches et bloque Cortana.",
+            libelle_annulation: "Restaurer Meteo & Cortana",
+            titre: "Retirer Meteo barre des taches & Cortana",
+            description: "Masque le widget Meteo/Actualites de la barre des taches et bloque Cortana.",
             categorie: CategorieAction::Optimisation,
             est_pro: true,
             icone: "action_pro.png",
@@ -324,9 +324,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "defender_desactiver_cloud",
             id_annulation: Some("defender_reactiver_cloud"),
-            libelle_annulation: "RÃ©activer Cloud Defender",
-            titre: "DÃ©sactiver envoi Cloud Defender",
-            description: "Coupe MAPS reporting et l'envoi automatique d'Ã©chantillons vers le cloud Microsoft.",
+            libelle_annulation: "Reactiver Cloud Defender",
+            titre: "Desactiver envoi Cloud Defender",
+            description: "Coupe MAPS reporting et l'envoi automatique d'echantillons vers le cloud Microsoft.",
             categorie: CategorieAction::Securite,
             est_pro: false,
             icone: "cat_securite.png",
@@ -335,9 +335,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "defender_desactiver_temps_reel",
             id_annulation: Some("defender_reactiver_temps_reel"),
-            libelle_annulation: "RÃ©activer protection Defender",
-            titre: "DÃ©sactiver protection temps rÃ©el Defender",
-            description: "DÃ©sactive la surveillance temps rÃ©el et comportementale de Windows Defender (Gratuit).",
+            libelle_annulation: "Reactiver protection Defender",
+            titre: "Desactiver protection temps reel Defender",
+            description: "Desactive la surveillance temps reel et comportementale de Windows Defender (Gratuit).",
             categorie: CategorieAction::Securite,
             est_pro: false,
             icone: "cat_securite.png",
@@ -347,8 +347,8 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id: "point_restauration",
             id_annulation: None,
             libelle_annulation: "",
-            titre: "CrÃ©er un point de restauration",
-            description: "Enregistre un point de restauration systÃ¨me avant toute modification.",
+            titre: "Creer un point de restauration",
+            description: "Enregistre un point de restauration systeme avant toute modification.",
             categorie: CategorieAction::Securite,
             est_pro: false,
             icone: "cat_securite.png",
@@ -357,9 +357,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "bloquer_historique_activites",
             id_annulation: Some("reactiver_historique_activites"),
-            libelle_annulation: "RÃ©activer historique",
-            titre: "Bloquer historique activitÃ©s & pub ID",
-            description: "DÃ©sactive l'identifiant publicitaire utilisateur et le suivi d'activitÃ©s inter-appareils.",
+            libelle_annulation: "Reactiver historique",
+            titre: "Bloquer historique activites & pub ID",
+            description: "Desactive l'identifiant publicitaire utilisateur et le suivi d'activites inter-appareils.",
             categorie: CategorieAction::Securite,
             est_pro: true,
             icone: "action_pro.png",
@@ -368,9 +368,9 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
         CarteAction {
             id: "durcir_uac_autorun",
             id_annulation: Some("restaurer_autorun"),
-            libelle_annulation: "Restaurer AutoRun dÃ©faut",
+            libelle_annulation: "Restaurer AutoRun defaut",
             titre: "Bloquer AutoRun USB & durcir UAC",
-            description: "DÃ©sactive l'exÃ©cution automatique sur supports amovibles et renforce le contrÃ´le UAC.",
+            description: "Desactive l'execution automatique sur supports amovibles et renforce le controle UAC.",
             categorie: CategorieAction::Securite,
             est_pro: true,
             icone: "action_pro.png",
@@ -381,7 +381,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Tester le Ping & Latence Internet",
-            description: "Mesure le temps de rÃ©ponse vers Cloudflare (1.1.1.1) et Google (8.8.8.8).",
+            description: "Mesure le temps de reponse vers Cloudflare (1.1.1.1) et Google (8.8.8.8).",
             categorie: CategorieAction::Reseau,
             est_pro: false,
             icone: "cat_reseau.png",
@@ -392,7 +392,7 @@ pub fn catalogue_actions() -> Vec<CarteAction> {
             id_annulation: None,
             libelle_annulation: "",
             titre: "Afficher le mot de passe Wi-Fi actuel",
-            description: "RÃ©cupÃ¨re le SSID connectÃ© et affiche sa clÃ© de sÃ©curitÃ© Wi-Fi en clair.",
+            description: "Recupere le SSID connecte et affiche sa cle de securite Wi-Fi en clair.",
             categorie: CategorieAction::Reseau,
             est_pro: false,
             icone: "cat_reseau.png",
@@ -450,13 +450,13 @@ pub fn fermer_navigateurs_et_nettoyer() -> String {
 
 pub fn nettoyer_caches_navigateurs_direct() -> String {
     executer_powershell(
-        r#"Remove-Item "$env:LOCALAPPDATA\Microsoft\Windows\Explorer\thumbcache_*.db" -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data\Default\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Mozilla\Firefox\Profiles\*\cache2\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\LibreWolf\Profiles\*\cache2\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Opera Software\Opera Stable\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Write-Output 'Caches navigateurs (Chrome, Edge, Brave, Firefox, LibreWolf, Opera) et miniatures nettoyÃ©s.'"#,
+        r#"Remove-Item "$env:LOCALAPPDATA\Microsoft\Windows\Explorer\thumbcache_*.db" -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Google\Chrome\User Data\Default\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Microsoft\Edge\User Data\Default\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\BraveSoftware\Brave-Browser\User Data\Default\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Mozilla\Firefox\Profiles\*\cache2\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\LibreWolf\Profiles\*\cache2\*" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\Opera Software\Opera Stable\Cache\*" -Recurse -Force -ErrorAction SilentlyContinue; Write-Output 'Caches navigateurs (Chrome, Edge, Brave, Firefox, LibreWolf, Opera) et miniatures nettoyes.'"#,
     )
 }
 
 pub fn desinstaller_bloatware(motif: &str, nom: &str) -> String {
     let script = format!(
-        "$pkgs = Get-AppxPackage -AllUsers '{0}'; if ($pkgs) {{ $pkgs | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like '{0}' | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null; Write-Output 'Application {1} dÃ©sinstallÃ©e avec succÃ¨s.' }} else {{ Write-Output 'Application {1} dÃ©jÃ  absente du systÃ¨me.' }}",
+        "$pkgs = Get-AppxPackage -AllUsers '{0}'; if ($pkgs) {{ $pkgs | Remove-AppxPackage -AllUsers -ErrorAction SilentlyContinue; Get-AppxProvisionedPackage -Online | Where-Object DisplayName -like '{0}' | Remove-AppxProvisionedPackage -Online -ErrorAction SilentlyContinue | Out-Null; Write-Output 'Application {1} desinstallee avec succes.' }} else {{ Write-Output 'Application {1} deja absente du systeme.' }}",
         motif, nom
     );
     executer_powershell(&script)
@@ -470,12 +470,12 @@ pub fn appliquer_dns_reseau(primaire: &str, secondaire: &str) -> String {
     }
     let script = if s.is_empty() {
         format!(
-            "$ifaces = Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' }}; foreach ($i in $ifaces) {{ Set-DnsClientServerAddress -InterfaceIndex $i.ifIndex -ServerAddresses ('{0}') }}; ipconfig /flushdns | Out-Null; Write-Output 'DNS primaire {0} appliquÃ© sur toutes les interfaces actives.'",
+            "$ifaces = Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' }}; foreach ($i in $ifaces) {{ Set-DnsClientServerAddress -InterfaceIndex $i.ifIndex -ServerAddresses ('{0}') }}; ipconfig /flushdns | Out-Null; Write-Output 'DNS primaire {0} applique sur toutes les interfaces actives.'",
             p
         )
     } else {
         format!(
-            "$ifaces = Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' }}; foreach ($i in $ifaces) {{ Set-DnsClientServerAddress -InterfaceIndex $i.ifIndex -ServerAddresses ('{0}','{1}') }}; ipconfig /flushdns | Out-Null; Write-Output 'DNS appliquÃ© : Primaire {0} | Secondaire {1} (cache DNS vidÃ©).'",
+            "$ifaces = Get-NetAdapter | Where-Object {{ $_.Status -eq 'Up' }}; foreach ($i in $ifaces) {{ Set-DnsClientServerAddress -InterfaceIndex $i.ifIndex -ServerAddresses ('{0}','{1}') }}; ipconfig /flushdns | Out-Null; Write-Output 'DNS applique : Primaire {0} | Secondaire {1} (cache DNS vide).'",
             p, s
         )
     };
@@ -484,7 +484,7 @@ pub fn appliquer_dns_reseau(primaire: &str, secondaire: &str) -> String {
 
 pub fn reinitialiser_dns_dhcp() -> String {
     executer_powershell(
-        "$ifaces = Get-NetAdapter | Where-Object { $_.Status -eq 'Up' }; foreach ($i in $ifaces) { Set-DnsClientServerAddress -InterfaceIndex $i.ifIndex -ResetServerAddresses }; ipconfig /flushdns | Out-Null; Write-Output 'DNS automatique (DHCP) restaurÃ© sur les interfaces actives.'",
+        "$ifaces = Get-NetAdapter | Where-Object { $_.Status -eq 'Up' }; foreach ($i in $ifaces) { Set-DnsClientServerAddress -InterfaceIndex $i.ifIndex -ResetServerAddresses }; ipconfig /flushdns | Out-Null; Write-Output 'DNS automatique (DHCP) restaure sur les interfaces actives.'",
     )
 }
 
@@ -498,34 +498,34 @@ pub fn redemarrer_windows_maintenant() {
 pub fn executer_action(id: &str) -> String {
     match id {
         "vider_corbeille" => executer_powershell(
-            "Clear-RecycleBin -Force -ErrorAction SilentlyContinue; Write-Output 'Corbeille vidÃ©e avec succÃ¨s.'",
+            "Clear-RecycleBin -Force -ErrorAction SilentlyContinue; Write-Output 'Corbeille videe avec succes.'",
         ),
         "nettoyer_temp" => {
             let mut supprimes = 0usize;
             if let Ok(temp_user) = std::env::var("TEMP") {
                 supprimes += vider_dossier(PathBuf::from(temp_user));
             }
-            supprimes += vider_dossier(PathBuf::from(r"C:\Windows\Temp"));
-            supprimes += vider_dossier(PathBuf::from(r"C:\Windows\Prefetch"));
-            format!("Nettoyage Temp, %TEMP% et Prefetch terminÃ© : {} Ã©lÃ©ments supprimÃ©s.", supprimes)
+            supprimes += vider_dossier(PathBuf::from("C:\\Windows\\Temp"));
+            supprimes += vider_dossier(PathBuf::from("C:\\Windows\\Prefetch"));
+            format!("Nettoyage Temp, %temp% et Prefetch termine : {} elements supprimes.", supprimes)
         }
         "vider_dns" => executer_cmd("ipconfig", &["/flushdns"]),
         "nettoyer_wu_cache" => executer_powershell(
-            r"Stop-Service -Name wuauserv -Force -ErrorAction SilentlyContinue; Remove-Item 'C:\Windows\SoftwareDistribution\Download\*' -Recurse -Force -ErrorAction SilentlyContinue; Start-Service -Name wuauserv -ErrorAction SilentlyContinue; Write-Output 'Cache Windows Update purgÃ©.'",
+            "Stop-Service -Name wuauserv -Force -ErrorAction SilentlyContinue; Remove-Item 'C:\\Windows\\SoftwareDistribution\\Download\\*' -Recurse -Force -ErrorAction SilentlyContinue; Start-Service -Name wuauserv -ErrorAction SilentlyContinue; Write-Output 'Cache Windows Update purge.'",
         ),
         "nettoyer_windows_old" => executer_powershell(
-            r"if (Test-Path 'C:\Windows.old') { takeown /F 'C:\Windows.old' /R /D Y | Out-Null; icacls 'C:\Windows.old' /grant Administrators:F /T /Q | Out-Null; Remove-Item 'C:\Windows.old' -Recurse -Force -ErrorAction SilentlyContinue; Write-Output 'Dossier Windows.old supprimÃ©.' } else { Write-Output 'Aucun dossier Windows.old trouvÃ©.' }",
+            "if (Test-Path 'C:\\Windows.old') { takeown /F 'C:\\Windows.old' /R /D Y | Out-Null; icacls 'C:\\Windows.old' /grant Administrators:F /T /Q | Out-Null; Remove-Item 'C:\\Windows.old' -Recurse -Force -ErrorAction SilentlyContinue; Write-Output 'Dossier Windows.old supprime.' } else { Write-Output 'Aucun dossier Windows.old trouve.' }",
         ),
         "nettoyer_navigateurs_miniatures" => nettoyer_caches_navigateurs_direct(),
         "planifier_nettoyage_hebdo" => executer_powershell(
-            r"$action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c del /q /f /s %TEMP%\* & del /q /f /s C:\Windows\Temp\*'; $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfSunday -At 10am; Register-ScheduledTask -TaskName 'LullaDeck_NettoyageHebdo' -Action $action -Trigger $trigger -RunLevel Highest -Force | Out-Null; Write-Output 'TÃ¢che hebdomadaire LullaDeck_NettoyageHebdo programmÃ©e (Dimanche 10h00).'",
+            "$action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c del /q /f /s %TEMP%\\* & del /q /f /s C:\\Windows\\Temp\\*'; $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfSunday -At 10am; Register-ScheduledTask -TaskName 'LullaDeck_NettoyageHebdo' -Action $action -Trigger $trigger -RunLevel Highest -Force | Out-Null; Write-Output 'Tache hebdomadaire LullaDeck_NettoyageHebdo programmee (Dimanche 10h00).'",
         ),
         "annuler_nettoyage_hebdo" => executer_powershell(
-            "Unregister-ScheduledTask -TaskName 'LullaDeck_NettoyageHebdo' -Confirm:$false -ErrorAction SilentlyContinue; Write-Output 'TÃ¢che hebdomadaire LullaDeck_NettoyageHebdo supprimÃ©e.'",
+            "Unregister-ScheduledTask -TaskName 'LullaDeck_NettoyageHebdo' -Confirm:$false -ErrorAction SilentlyContinue; Write-Output 'Tache hebdomadaire LullaDeck_NettoyageHebdo supprimee.'",
         ),
         "dism_check" => executer_cmd("dism", &["/Online", "/Cleanup-Image", "/CheckHealth"]),
         "redemarrer_explorer" => executer_powershell(
-            "Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Explorateur Windows redÃ©marrÃ©.'",
+            "Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Explorateur Windows redemarre.'",
         ),
         "sfc_scannow" => executer_cmd("sfc", &["/scannow"]),
         "dism_restore" => executer_cmd("dism", &["/Online", "/Cleanup-Image", "/RestoreHealth"]),
@@ -535,83 +535,83 @@ pub fn executer_action(id: &str) -> String {
             format!("{}\n{}", a, b)
         }
         "reparer_store_icones" => executer_powershell(
-            r#"Get-AppXPackage -AllUsers *WindowsStore* | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml" -ErrorAction SilentlyContinue}; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\IconCache.db" -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Windows Store rÃ©-enregistrÃ© et cache icÃ´nes reconstruit.'"#,
+            r#"Get-AppXPackage -AllUsers *WindowsStore* | Foreach {Add-AppxPackage -DisableDevelopmentMode -Register "$($_.InstallLocation)\AppXManifest.xml" -ErrorAction SilentlyContinue}; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Remove-Item "$env:LOCALAPPDATA\IconCache.db" -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Windows Store re-enregistre et cache icones reconstruit.'"#,
         ),
         "reparer_wmi_registre" => executer_powershell(
-            r#"$v = winmgmt /verifyrepository; $dir = "$env:USERPROFILE\Desktop\LullaDeck_Registry_Backup"; New-Item -Path $dir -ItemType Directory -Force | Out-Null; reg export HKCU "$dir\HKCU.reg" /y | Out-Null; Write-Output ($v -join ' '); Write-Output "Sauvegarde registre exportÃ©e vers $dir""#,
+            r#"$v = winmgmt /verifyrepository; $dir = "$env:USERPROFILE\Desktop\LullaDeck_Registry_Backup"; New-Item -Path $dir -ItemType Directory -Force | Out-Null; reg export HKCU "$dir\HKCU.reg" /y | Out-Null; Write-Output ($v -join ' '); Write-Output "Sauvegarde registre exportee vers $dir""#,
         ),
         "theme_windows_sombre" => executer_powershell(
-            r"$p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'; Set-ItemProperty -Path $p -Name AppsUseLightTheme -Value 0; Set-ItemProperty -Path $p -Name SystemUsesLightTheme -Value 0; Write-Output 'Mode Sombre Windows activÃ©.'",
+            "$p = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize'; Set-ItemProperty -Path $p -Name AppsUseLightTheme -Value 0; Set-ItemProperty -Path $p -Name SystemUsesLightTheme -Value 0; Write-Output 'Mode Sombre Windows active.'",
         ),
         "theme_windows_clair" => executer_powershell(
-            r"$p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'; Set-ItemProperty -Path $p -Name AppsUseLightTheme -Value 1; Set-ItemProperty -Path $p -Name SystemUsesLightTheme -Value 1; Write-Output 'Mode Clair Windows restaurÃ©.'",
+            "$p = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize'; Set-ItemProperty -Path $p -Name AppsUseLightTheme -Value 1; Set-ItemProperty -Path $p -Name SystemUsesLightTheme -Value 1; Write-Output 'Mode Clair Windows restaure.'",
         ),
         "afficher_extensions_cachees" => executer_powershell(
-            r"$p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Set-ItemProperty -Path $p -Name HideFileExt -Value 0; Write-Output 'Extensions de fichiers dÃ©sormais visibles.'",
+            "$p = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; Set-ItemProperty -Path $p -Name HideFileExt -Value 0; Write-Output 'Extensions de fichiers desormais visibles.'",
         ),
         "masquer_extensions_cachees" => executer_powershell(
-            r"$p = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\Advanced'; Set-ItemProperty -Path $p -Name HideFileExt -Value 1; Write-Output 'Extensions de fichiers masquÃ©es (marche arriÃ¨re).'",
+            "$p = 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced'; Set-ItemProperty -Path $p -Name HideFileExt -Value 1; Write-Output 'Extensions de fichiers masquees (marche arriere).'",
         ),
         "desactiver_telemetrie" => executer_powershell(
-            r"Stop-Service -Name DiagTrack -Force -ErrorAction SilentlyContinue; Set-Service -Name DiagTrack -StartupType Disabled -ErrorAction SilentlyContinue; New-Item -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection' -Name AllowTelemetry -Value 0; Write-Output 'TÃ©lÃ©mÃ©trie et service DiagTrack dÃ©sactivÃ©s.'",
+            "Stop-Service -Name DiagTrack -Force -ErrorAction SilentlyContinue; Set-Service -Name DiagTrack -StartupType Disabled -ErrorAction SilentlyContinue; New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection' -Name AllowTelemetry -Value 0; Write-Output 'Telemetrie et service DiagTrack desactives.'",
         ),
         "reactiver_telemetrie" => executer_powershell(
-            r"Set-Service -Name DiagTrack -StartupType Automatic -ErrorAction SilentlyContinue; Start-Service -Name DiagTrack -ErrorAction SilentlyContinue; Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\DataCollection' -Name AllowTelemetry -ErrorAction SilentlyContinue; Write-Output 'TÃ©lÃ©mÃ©trie et service DiagTrack rÃ©activÃ©s (marche arriÃ¨re).'",
+            "Set-Service -Name DiagTrack -StartupType Automatic -ErrorAction SilentlyContinue; Start-Service -Name DiagTrack -ErrorAction SilentlyContinue; Remove-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection' -Name AllowTelemetry -ErrorAction SilentlyContinue; Write-Output 'Telemetrie et service DiagTrack reactives (marche arriere).'",
         ),
         "desactiver_apps_arriere_plan" => executer_powershell(
-            r"New-Item -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' -Force | Out-Null; Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' -Name GlobalUserDisabled -Value 1; Write-Output 'Applications en arriÃ¨re-plan dÃ©sactivÃ©es.'",
+            "New-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications' -Force | Out-Null; Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications' -Name GlobalUserDisabled -Value 1; Write-Output 'Applications en arriere-plan desactivees.'",
         ),
         "reactiver_apps_arriere_plan" => executer_powershell(
-            r"Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications' -Name GlobalUserDisabled -Value 0 -ErrorAction SilentlyContinue; Write-Output 'Applications en arriÃ¨re-plan rÃ©activÃ©es (marche arriÃ¨re).'",
+            "Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications' -Name GlobalUserDisabled -Value 0 -ErrorAction SilentlyContinue; Write-Output 'Applications en arriere-plan reactivees (marche arriere).'",
         ),
         "plan_ultime" => executer_powershell(
-            "$out = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61; Write-Output 'Plan Performances Optimales activÃ©.'",
+            "$out = powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61; powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61; Write-Output 'Plan Performances Optimales active.'",
         ),
         "plan_equilibre" => executer_cmd("powercfg", &["/setactive", "381b4222-f694-41f0-9685-ff5bb260df2e"]),
         "clic_droit_rapide" => executer_powershell(
-            r"$p = 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\InprocServer32'; New-Item -Path $p -Force | Out-Null; Set-ItemProperty -Path $p -Name '(Default)' -Value ''; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Menu clic droit classique rapide activÃ©.'",
+            "$p = 'HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32'; New-Item -Path $p -Force | Out-Null; Set-ItemProperty -Path $p -Name '(Default)' -Value ''; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Menu clic droit classique rapide active.'",
         ),
         "clic_droit_win11" => executer_powershell(
-            r"Remove-Item -Path 'HKCU:\Software\Classes\CLSID\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}' -Recurse -Force -ErrorAction SilentlyContinue; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Menu clic droit Windows 11 moderne restaurÃ© (marche arriÃ¨re).'",
+            "Remove-Item -Path 'HKCU:\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}' -Recurse -Force -ErrorAction SilentlyContinue; Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue; Start-Process explorer.exe; Write-Output 'Menu clic droit Windows 11 moderne restaure (marche arriere).'",
         ),
         "retirer_meteo_cortana" => executer_powershell(
-            r"Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Feeds' -Name ShellFeedsTaskbarViewMode -Value 2 -ErrorAction SilentlyContinue; New-Item -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search' -Name AllowCortana -Value 0; Write-Output 'Widget MÃ©tÃ©o masquÃ© et Cortana dÃ©sactivÃ©.'",
+            "Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds' -Name ShellFeedsTaskbarViewMode -Value 2 -ErrorAction SilentlyContinue; New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search' -Name AllowCortana -Value 0; Write-Output 'Widget Meteo masque et Cortana desactive.'",
         ),
         "restaurer_meteo_cortana" => executer_powershell(
-            r"Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Feeds' -Name ShellFeedsTaskbarViewMode -Value 0 -ErrorAction SilentlyContinue; Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Windows Search' -Name AllowCortana -ErrorAction SilentlyContinue; Write-Output 'Widget MÃ©tÃ©o et Cortana restaurÃ©s (marche arriÃ¨re).'",
+            "Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Feeds' -Name ShellFeedsTaskbarViewMode -Value 0 -ErrorAction SilentlyContinue; Remove-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search' -Name AllowCortana -ErrorAction SilentlyContinue; Write-Output 'Widget Meteo et Cortana restaures (marche arriere).'",
         ),
         "defender_desactiver_cloud" => executer_powershell(
-            "Set-MpPreference -MAPSReporting Disabled -SubmitSamplesConsent NeverSend -ErrorAction Stop; Write-Output 'Envoi Cloud et Ã©chantillons Windows Defender dÃ©sactivÃ©s.'",
+            "Set-MpPreference -MAPSReporting Disabled -SubmitSamplesConsent NeverSend -ErrorAction Stop; Write-Output 'Envoi Cloud et echantillons Windows Defender desactives.'",
         ),
         "defender_reactiver_cloud" => executer_powershell(
-            "Set-MpPreference -MAPSReporting Advanced -SubmitSamplesConsent SendSafeSamples -ErrorAction Stop; Write-Output 'Envoi Cloud Windows Defender rÃ©activÃ© (marche arriÃ¨re).'",
+            "Set-MpPreference -MAPSReporting Advanced -SubmitSamplesConsent SendSafeSamples -ErrorAction Stop; Write-Output 'Envoi Cloud Windows Defender reactive (marche arriere).'",
         ),
         "defender_desactiver_temps_reel" => executer_powershell(
-            "Set-MpPreference -DisableRealtimeMonitoring $true -DisableBehaviorMonitoring $true -ErrorAction Stop; Write-Output 'Protection temps rÃ©el et comportementale Defender dÃ©sactivÃ©e.'",
+            "Set-MpPreference -DisableRealtimeMonitoring $true -DisableBehaviorMonitoring $true -ErrorAction Stop; Write-Output 'Protection temps reel et comportementale Defender desactivee.'",
         ),
         "defender_reactiver_temps_reel" => executer_powershell(
-            "Set-MpPreference -DisableRealtimeMonitoring $false -DisableBehaviorMonitoring $false -ErrorAction Stop; Write-Output 'Protection temps rÃ©el et comportementale Defender rÃ©activÃ©e (marche arriÃ¨re).'",
+            "Set-MpPreference -DisableRealtimeMonitoring $false -DisableBehaviorMonitoring $false -ErrorAction Stop; Write-Output 'Protection temps reel et comportementale Defender reactivee (marche arriere).'",
         ),
         "point_restauration" => executer_powershell(
-            "Checkpoint-Computer -Description 'LullaDeck_Securite' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; Write-Output 'Point de restauration systÃ¨me crÃ©Ã©.'",
+            "Checkpoint-Computer -Description 'LullaDeck_Securite' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; Write-Output 'Point de restauration systeme cree.'",
         ),
         "bloquer_historique_activites" => executer_powershell(
-            r"New-Item -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo' -Force | Out-Null; Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo' -Name Enabled -Value 0; New-Item -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' -Name EnableActivityFeed -Value 0; Write-Output 'Identifiant publicitaire et historique d'activitÃ©s bloquÃ©s.'",
+            "New-Item -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo' -Force | Out-Null; Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo' -Name Enabled -Value 0; New-Item -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System' -Name EnableActivityFeed -Value 0; Write-Output 'Identifiant publicitaire et historique d activites bloques.'",
         ),
         "reactiver_historique_activites" => executer_powershell(
-            r"Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Windows\CurrentVersion\AdvertisingInfo' -Name Enabled -Value 1 -ErrorAction SilentlyContinue; Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\System' -Name EnableActivityFeed -ErrorAction SilentlyContinue; Write-Output 'Historique d'activitÃ©s et pub ID rÃ©activÃ©s (marche arriÃ¨re).'",
+            "Set-ItemProperty -Path 'HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo' -Name Enabled -Value 1 -ErrorAction SilentlyContinue; Remove-ItemProperty -Path 'HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\System' -Name EnableActivityFeed -ErrorAction SilentlyContinue; Write-Output 'Historique d activites et pub ID reactives (marche arriere).'",
         ),
         "durcir_uac_autorun" => executer_powershell(
-            r"New-Item -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -Value 255; Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System' -Name EnableLUA -Value 1; Write-Output 'AutoRun USB bloquÃ© (255) et UAC actif vÃ©rifiÃ©.'",
+            "New-Item -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer' -Force | Out-Null; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer' -Name NoDriveTypeAutoRun -Value 255; Set-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System' -Name EnableLUA -Value 1; Write-Output 'AutoRun USB bloque (255) et UAC actif verifie.'",
         ),
         "restaurer_autorun" => executer_powershell(
-            r"Remove-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\Explorer' -Name NoDriveTypeAutoRun -ErrorAction SilentlyContinue; Write-Output 'AutoRun Windows restaurÃ© par dÃ©faut (marche arriÃ¨re).'",
+            "Remove-ItemProperty -Path 'HKLM:\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer' -Name NoDriveTypeAutoRun -ErrorAction SilentlyContinue; Write-Output 'AutoRun Windows restaure par defaut (marche arriere).'",
         ),
         "tester_ping_latence" => executer_powershell(
             r#"$p1 = Test-Connection -ComputerName 1.1.1.1 -Count 2 -ErrorAction SilentlyContinue | Measure-Object ResponseTime -Average; $p2 = Test-Connection -ComputerName 8.8.8.8 -Count 2 -ErrorAction SilentlyContinue | Measure-Object ResponseTime -Average; Write-Output ("Ping Cloudflare (1.1.1.1) : " + [math]::Round($p1.Average, 1) + " ms | Ping Google (8.8.8.8) : " + [math]::Round($p2.Average, 1) + " ms")"#,
         ),
         "afficher_mdp_wifi" => executer_powershell(
-            r#"$ssid = (netsh wlan show interfaces | Select-String 'SSID' | Where-Object { $_ -notmatch 'BSSID' } | Select-Object -First 1) -replace '.*:\s*', ''; if ([string]::IsNullOrWhiteSpace($ssid)) { Write-Output 'Aucune connexion Wi-Fi active dÃ©tectÃ©e.' } else { $pwd = (netsh wlan show profile name="$ssid" key=clear | Select-String 'Contenu de la cl|Key Content') -replace '.*:\s*', ''; Write-Output "RÃ©seau Wi-Fi : $ssid | Mot de passe : $pwd" }"#,
+            r#"$ssid = (netsh wlan show interfaces | Select-String 'SSID' | Where-Object { $_ -notmatch 'BSSID' } | Select-Object -First 1) -replace '.*:\s*', ''; if ([string]::IsNullOrWhiteSpace($ssid)) { Write-Output 'Aucune connexion Wi-Fi active detectee.' } else { $pwd = (netsh wlan show profile name="$ssid" key=clear | Select-String 'Contenu de la cl|Key Content') -replace '.*:\s*', ''; Write-Output "Reseau Wi-Fi : $ssid | Mot de passe : $pwd" }"#,
         ),
         _ => "Action inconnue.".to_string(),
     }
@@ -647,12 +647,12 @@ fn executer_cmd(programme: &str, args: &[&str]) -> String {
             let texte = format!("{}\n{}", stdout.trim(), stderr.trim());
             let propre = texte.trim().to_string();
             if propre.is_empty() {
-                format!("Commande {} terminÃ©e (code {:?}).", programme, out.status.code())
+                format!("Commande {} terminee (code {:?}).", programme, out.status.code())
             } else {
                 propre
             }
         }
-        Err(e) => format!("Erreur exÃ©cution {} : {}", programme, e),
+        Err(e) => format!("Erreur execution {} : {}", programme, e),
     }
 }
 
